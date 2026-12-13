@@ -1,0 +1,13 @@
+# Never commit secrets or real configs
+*.key
+*.pem
+.env
+*secret*
+*password*
+smb.conf
+!smb.conf.example
+AdGuardHome.yaml
+tailscale-authkey*
+
+# OS junk
+.DS_Store

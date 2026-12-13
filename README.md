@@ -1,0 +1,73 @@
+# 🏠 Raspberry Pi Homelab
+
+A personal homelab built on a Raspberry Pi 5, used to learn self-hosting, networking and security hands-on.
+I'm a Computer Engineering student (Ingegneria delle tecnologie informatiche, Università di Parma) aiming for a career in cybersecurity. This repo documents what I built, **why I made each choice**, and what broke along the way.
+
+> Set up in autumn 2026 and documented here afterwards. Configs are sanitized: no keys, passwords or real IPs.
+
+---
+
+## Hardware
+
+| Component | Details |
+|---|---|
+| Board | Raspberry Pi 5 (8 GB) |
+| Power | Official Raspberry Pi 27W USB-C PSU |
+| Network | Wired to the home router via Gigabit Ethernet |
+| Storage | Predator GM7 1 TB NVMe SSD in an actively cooled USB enclosure |
+| OS | <!-- TODO: e.g. Raspberry Pi OS Lite 64-bit (Bookworm) --> |
+
+## Architecture
+
+```mermaid
+flowchart LR
+    subgraph Home LAN
+        Router[Home router]
+        Pi[Raspberry Pi 5]
+        SSD[(1 TB SSD<br/>ext4)]
+        Mac[MacBook]
+        Devices[Other devices]
+    end
+    Remote[Mac / phone<br/>outside home]
+
+    Router --- Pi
+    Pi --- SSD
+    Mac -- DNS queries --> Pi
+    Devices -- DNS queries --> Pi
+    Mac -- SMB share --> Pi
+    Remote -- Tailscale<br/>WireGuard tunnel --> Pi
+```
+
+## Services
+
+| Service | Purpose | Docs |
+|---|---|---|
+| **AdGuard Home** | Network-wide DNS filtering (ads, trackers, malware domains) | [adguard/](adguard/) |
+| **Tailscale** | Secure remote access without opening any port on the router | [tailscale/](tailscale/) |
+| **Samba NAS** | Always-on 1 TB network storage, reachable at home and remotely | [nas-ssd/](nas-ssd/) |
+
+## Security approach
+
+The guiding rule: **nothing on the Pi is exposed to the public internet.** All remote access goes through Tailscale (WireGuard), so the router has zero port forwards.
+
+<!-- TODO: tick what you have actually done, delete the rest or move it to "Next steps" -->
+- [ ] No port forwarding on the router
+- [ ] SSH with key authentication only (password login disabled)
+- [ ] Default `pi` user not used / strong passwords
+- [ ] Automatic security updates (`unattended-upgrades`)
+- [ ] Firewall (`ufw`) allowing only needed ports on LAN + Tailscale interface
+- [ ] Samba share restricted to authenticated users
+- [ ] Tailscale ACLs limiting which devices can reach the Pi
+
+## Lessons learned
+
+Problems I hit and how I solved them → [lessons-learned.md](lessons-learned.md)
+
+## Next steps
+
+<!-- TODO: keep only the ones you'd actually like to do -->
+- Monitoring dashboard (Uptime Kuma or Grafana + Prometheus)
+- Automated backups of the SSD
+- Fail2ban + log review
+- An isolated vulnerable lab (e.g. DVWA in Docker) for practicing web security
+- An IDS experiment (Suricata) on home traffic

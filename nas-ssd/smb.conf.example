@@ -1,0 +1,18 @@
+# Sanitized excerpt of /etc/samba/smb.conf
+# Replace <user> with your Samba user. Do NOT commit real passwords or IPs.
+
+[global]
+   server min protocol = SMB2
+   map to guest = never
+   # Optional: listen only on LAN + Tailscale
+   # interfaces = lo eth0 tailscale0
+   # bind interfaces only = yes
+
+[ssd]
+   path = /mnt/ssd
+   browseable = yes
+   read only = no
+   guest ok = no
+   valid users = <user>
+   create mask = 0660
+   directory mask = 0770
