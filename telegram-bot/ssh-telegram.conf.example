@@ -1,0 +1,4 @@
+# Copy to /etc/ssh-telegram.conf and lock it down: sudo chmod 600 /etc/ssh-telegram.conf
+# NEVER commit the real file.
+BOT_TOKEN="123456789:AA...your-token-from-BotFather"
+CHAT_ID="123456789"

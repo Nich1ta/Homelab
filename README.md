@@ -36,6 +36,7 @@ flowchart LR
     Devices -- DNS queries --> Pi
     Mac -- SMB share --> Pi
     Remote -- Tailscale<br/>WireGuard tunnel --> Pi
+    Phone[My phone<br/>Telegram] -. bot commands via Telegram .-> Pi
 ```
 
 ## Services
@@ -45,6 +46,7 @@ flowchart LR
 | **AdGuard Home** | Network-wide DNS filtering (ads, trackers, malware domains) | [adguard/](adguard/) |
 | **Tailscale** | Secure remote access without opening any port on the router | [tailscale/](tailscale/) |
 | **Samba NAS** | Always-on 1 TB network storage, reachable at home and remotely | [nas-ssd/](nas-ssd/) |
+| **Telegram bot** | Monitor and control the Pi from my phone: health, network scan with unknown-device alerts, device investigation | [telegram-bot/](telegram-bot/) |
 
 ## Security approach
 

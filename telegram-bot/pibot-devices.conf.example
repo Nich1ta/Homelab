@@ -1,0 +1,5 @@
+# Copy to /etc/pibot-devices.conf (optional, gives names to devices in /devices)
+# MAC address = friendly name
+AA:BB:CC:00:00:01 = My MacBook
+AA:BB:CC:00:00:02 = My iPhone
+AA:BB:CC:00:00:03 = Router

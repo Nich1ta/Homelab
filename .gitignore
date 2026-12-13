@@ -8,6 +8,12 @@ smb.conf
 !smb.conf.example
 AdGuardHome.yaml
 tailscale-authkey*
+ssh-telegram.conf
+pibot-devices.conf
 
 # OS junk
 .DS_Store
+
+# Python
+__pycache__/
+*.pyc
