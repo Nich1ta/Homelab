@@ -71,3 +71,27 @@ systemctl status pibot                    # should be: active (running)
 ```
 
 Get the bot token from **@BotFather** (`/newbot`). To find your chat ID, message the bot once, then open `https://api.telegram.org/bot<TOKEN>/getUpdates`. Optionally send `/setcommands` to BotFather to get the tap-to-run command menu.
+
+---
+
+## Bonus: SSH login & logout alerts
+
+Separately from the command bot, every SSH **login and logout** on the Pi sends me a Telegram message (user, source IP, time), so I'd immediately notice a connection I didn't make. It reuses the same `/etc/ssh-telegram.conf` secrets.
+
+This one isn't a long-running process — it's a small script fired by **PAM** on each session open/close ([ssh-telegram.sh](ssh-telegram.sh)):
+
+```bash
+# install the script
+sudo cp ssh-telegram.sh /usr/local/bin/ssh-telegram.sh
+sudo chmod 700 /usr/local/bin/ssh-telegram.sh
+
+# hook it into every SSH session via PAM
+echo 'session optional pam_exec.so /usr/local/bin/ssh-telegram.sh' | sudo tee -a /etc/pam.d/sshd
+```
+
+- **`pam_exec`** runs it on *every* SSH session, including ones that never open an interactive shell (`scp`, `sftp`).
+- Marked **`optional`**, so if the script ever fails (no network, etc.) it **never blocks the login**.
+- The message is sent **fire-and-forget** (`curl ... &`) so a slow network doesn't delay the session.
+- `$PAM_TYPE` tells login (`open_session`) from logout (`close_session`); `$PAM_USER` and `$PAM_RHOST` give the user and source IP.
+
+A home login shows the LAN IP, a remote one shows the Pi's Tailscale `100.x` address — anything else is a red flag.
