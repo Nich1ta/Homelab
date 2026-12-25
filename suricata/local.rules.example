@@ -1,0 +1,8 @@
+# Custom local rules for the homelab IDS.
+# Copy to /var/lib/suricata/rules/local.rules and add "local.rules" to the
+# rule-files: list in /etc/suricata/suricata.yaml.
+#
+# Rate-limited (threshold) so a ping flood collapses into a single alert
+# per source per minute instead of one alert per packet.
+
+alert icmp any any -> $HOME_NET any (msg:"LOCAL ping to homelab"; itype:8; threshold:type limit, track by_src, count 1, seconds 60; sid:1000001; rev:2;)
