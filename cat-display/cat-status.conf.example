@@ -1,0 +1,21 @@
+# Copy to /etc/cat-status.conf  (chmod 600) and fill in.
+# Every line is KEY=value. Only override what you need.
+
+PORT=8080
+
+# Optional shared token. If set, the board must call /status?token=THIS.
+# Leave empty for the first "just make it work" version.
+TOKEN=
+
+# Your always-on NAS SSD mount point.
+SSD_MOUNT=/mnt/ssd
+
+# Reuse the Telegram bot's known-device list (MAC=Name per line).
+DEVICES_FILE=/etc/pibot-devices.conf
+
+# Parma.
+WEATHER_LAT=44.80
+WEATHER_LON=10.33
+
+HOT_THRESHOLD=75
+SSH_WINDOW_MIN=10

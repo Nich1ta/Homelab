@@ -1,0 +1,18 @@
+[Unit]
+Description=Root cat display — read-only homelab status API
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /usr/local/bin/cat_status.py
+Restart=on-failure
+RestartSec=5
+# Read-only service: lock it down a bit.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
