@@ -54,8 +54,8 @@ flowchart LR
 The guiding rule: **nothing on the Pi is exposed to the public internet.** All remote access goes through Tailscale (WireGuard), so the router has zero port forwards.
 
 - [x] No port forwarding on the router
-- [ ] SSH with key authentication only (password login disabled)
-- [ ] Default `pi` user not used / strong passwords
+- [x] SSH with key authentication only (password login disabled)
+- [x] Default `pi` user not used (login is a non-default user)
 - [ ] Automatic security updates (`unattended-upgrades`)
 - [ ] Firewall (`ufw`) allowing only needed ports on LAN + Tailscale interface
 - [ ] Samba share restricted to authenticated users
